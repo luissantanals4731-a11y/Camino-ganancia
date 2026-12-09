@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Camino a La ganancia</string>
+    <string name="service_desc">Lee la oferta de viaje en pantalla (Uber, DiDi, InDrive, Cabify) y muestra un semáforo de rentabilidad. No envía datos a ningún servidor.</string>
+</resources>
