@@ -41,9 +41,15 @@ class OfferService : AccessibilityService() {
         val now = System.currentTimeMillis()
         if (now - lastRun < 300) return
         lastRun = now
-        val root = rootInActiveWindow ?: return
         val texts = mutableListOf<String>()
-        collect(root, texts, 0)
+        e.source?.let { collect(it, texts, 0) }
+        try {
+            for (w in windows) {
+                val r = w.root ?: continue
+                if (r.packageName?.toString() == pkg) collect(r, texts, 0)
+            }
+        } catch (_: Exception) {}
+        if (texts.isEmpty()) return
         lastDump = "[$platform / $pkg]\n" + texts.joinToString("\n")
         val offer = OfferParser.parse(texts) ?: return
         val sig = "${offer.fare}|${offer.pickupKm}|${offer.tripKm}|${offer.pickupMin}|${offer.tripMin}"
